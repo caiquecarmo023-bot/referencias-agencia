@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rascunho de nomes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: conversa de sócios, direta e calorosa; a página é apresentada pelo Caique para a Pérola.
+   IDEA: a mesa de trabalho em papel jornal pontilhado das rodadas anteriores, agora com posts e perfis espalhados como num mural.
+   PICTURE: leque de três posts do vision board no topo e o "?" da equação trocando de nome sozinho.
+   COLOUR and TYPE: papel #EDE9DF com pontos, tinta preta, azul-marinho nos detalhes, faixa escura no destaque; Unbounded e Inter.
+   LAYOUT: topo, nomes, vision board em grade de posts, perfis em grade de prints, destaque da Bruna em faixa escura. */
+:root{
+  --bg:#EDE9DF;--dot:#CEC8B9;--sf:#F8F6F0;--sf2:#E3DED2;--ink:#141413;--mut:#56534C;--line:#D2CCBE;
+  --btn:#111112;--btnt:#F3F3F0;--navy:#1C2C55;--navy-t:#DDE2EE;
+  --band:#111112;--bandt:#F3F3F0;--bandm:#A6A6AB;--bandl:#2E2E32;--bandsf:#1B1B1E;--bandnavy:#A9B8E3;
+  --warn:#8A4B00;--warn-t:#F3E6D3;
+  --fd:"Unbounded","Arial Black",system-ui,sans-serif;--fb:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{--bg:#141311;--dot:#2A2824;--sf:#1C1B18;--sf2:#262420;--ink:#F1EEE6;--mut:#A8A49B;--line:#34312C;--btn:#F3F3F0;--btnt:#111112;--navy:#A9B8E3;--navy-t:#1E2640;--band:#0C0C0D;--bandsf:#18181B;--warn:#E8B572;--warn-t:#33281A;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141311;--dot:#2A2824;--sf:#1C1B18;--sf2:#262420;--ink:#F1EEE6;--mut:#A8A49B;--line:#34312C;--btn:#F3F3F0;--btnt:#111112;--navy:#A9B8E3;--navy-t:#1E2640;--band:#0C0C0D;--bandsf:#18181B;--warn:#E8B572;--warn-t:#33281A;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:20px 20px;color:var(--ink);font:16.5px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,5vw)}
+section{padding-block:clamp(60px,8vw,104px)}
+h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,44px);font-weight:600;margin-bottom:14px}
+h3{font-size:19px;font-weight:500;line-height:1.25}
+p{margin:0}a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:8px}
+.lede{font-size:18px;color:var(--mut);max-width:44em}
+.eyebrow{display:inline-flex;gap:8px;font-size:14px;font-weight:500;color:var(--navy);background:var(--navy-t);padding:6px 12px;border-radius:999px;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid transparent;background:var(--btn);color:var(--btnt);font:600 15.5px var(--fb);text-decoration:none;cursor:pointer;transition:transform .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fbtn{font:600 14px var(--fb);border:1px solid var(--line);background:var(--sf);color:var(--mut);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;transition:background .2s,color .2s}
+.fbtn[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+/* topo fixo */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{font-family:var(--fd);font-size:15px;text-decoration:none;white-space:nowrap}.brand b{font-weight:700}.brand span{font-weight:300}
+.top nav{display:flex;gap:2px;flex-wrap:wrap}
+.top nav a{color:var(--mut);text-decoration:none;font-size:14.5px;padding:10px 12px;border-radius:999px;transition:color .2s,background .2s}
+.top nav a.on{color:var(--ink);background:var(--sf2)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--navy);width:0}
+@media (max-width:860px){.top nav{display:none}}
+/* hero */
+.hero{padding-block:clamp(40px,6vw,84px) clamp(48px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6.6vw,80px);font-weight:600}
+.swap{display:inline-block;color:var(--navy);min-width:1ch;transition:opacity .35s,transform .35s}
+.swap.out{opacity:0;transform:translateY(12px)}
+.sub{font-family:var(--fd);font-weight:300;font-size:clamp(24px,3.4vw,40px);letter-spacing:-.02em;margin-top:10px}
+.hero .lede{margin:22px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.fan{position:relative;aspect-ratio:1/1.05;max-width:470px;justify-self:center;width:100%}
+.fan figure{position:absolute;margin:0;width:56%;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px rgba(20,20,19,.25);border:6px solid var(--sf);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fan figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.fan .f1{left:0;top:10%;transform:rotate(-8deg)}
+.fan .f2{left:22%;top:0;z-index:2;transform:rotate(1deg)}
+.fan .f3{right:0;top:14%;transform:rotate(9deg)}
+.fan:hover .f1{transform:rotate(-12deg) translateX(-14px)}
+.fan:hover .f3{transform:rotate(13deg) translateX(14px)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--sf);padding:14px 0}
+.track{display:flex;gap:40px;width:max-content;animation:mq 38s linear infinite}
+.track span{font-family:var(--fd);font-size:clamp(20px,2.6vw,30px);font-weight:500;white-space:nowrap}
+.track i{font-style:normal;color:var(--navy)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* nomes */
+.namebar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 20px;align-items:center}
+.favn{font-size:14px;color:var(--mut)}.favn b{color:var(--navy)}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.ncard{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.ncard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,20,19,.08)}
+.ncard.fav{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.ncard header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.nm{font-family:var(--fd);font-weight:600;font-size:clamp(32px,3.4vw,42px);letter-spacing:-.03em;line-height:1}
+.pr{font-size:13.5px;color:var(--mut);margin-top:8px}.pr b{color:var(--navy);font-weight:600}
+.tag{font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--navy-t);color:var(--navy);display:inline-block}
+.tag.d{background:var(--sf2);color:var(--ink)}
+.idea{font-size:15.5px}
+.star{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .2s}
+.star:active{transform:scale(.9)}
+.star svg{width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linejoin:round}
+.star[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+.star[aria-pressed="true"] svg{fill:var(--bg);stroke:var(--bg)}
+.more{align-self:flex-start;font:600 14px var(--fb);background:none;border:0;color:var(--navy);cursor:pointer;padding:10px 0;min-height:44px;display:inline-flex;gap:8px;align-items:center}
+.more svg{width:16px;height:16px;transition:transform .3s}
+.more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.det.open{grid-template-rows:1fr}
+.det>div{overflow:hidden}
+.det dl{margin:0;display:grid;gap:10px;padding-top:4px}
+.det dt{font-size:12.5px;font-weight:600;color:var(--navy)}
+.det dd{margin:2px 0 0;font-size:15px;color:var(--mut)}
+.det dd.w{color:var(--warn)}
+.copyrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.toast{font-size:14px;color:var(--navy)}
+.copyout{display:none;width:100%;min-height:110px;font:15px var(--fb);background:var(--sf);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+.copyout.show{display:block}
+/* vision board */
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.post{background:var(--sf);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.post:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 20px 40px rgba(20,20,19,.12)}
+.post:nth-child(even):hover{transform:translateY(-6px) rotate(.4deg)}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.av{width:32px;height:32px;border-radius:50%;background:conic-gradient(from 200deg,var(--navy),#8A9BC9,var(--navy));padding:2px;flex:none}
+.av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--sf);font-family:var(--fd);font-size:11px;color:var(--navy)}
+.ph b{font-size:14px;font-weight:600;display:block;line-height:1.2}
+.ph small{font-size:12.5px;color:var(--mut)}
+.ph .tag{margin-left:auto}
+.shot{border:0;padding:0;margin:0;background:none;cursor:zoom-in;display:block;width:100%}
+.shot img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.acts{display:flex;gap:14px;padding:10px 14px 4px;color:var(--ink)}
+.acts svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.acts .sv{margin-left:auto}
+.cap{padding:4px 14px 16px;font-size:14.5px}
+.cap b{font-weight:600}
+.cap span{color:var(--mut)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.86);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.lb figure{margin:0;max-width:min(520px,100%);display:grid;gap:12px;color:#F3F3F0}
+.lb img{max-height:76vh;width:auto;margin:0 auto;border-radius:14px}
+.lb figcaption{font-size:15px;text-align:center}
+.lbb{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #3A3A3E;background:#1B1B1E;color:#F3F3F0;display:grid;place-items:center;cursor:pointer;font-size:20px}
+.lbb.x{top:16px;right:16px}.lbb.p{left:16px;top:50%}.lbb.n{right:16px;top:50%}
+/* perfis */
+.profiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:26px}
+.pcard{display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(20,20,19,.12)}
+.pshot{position:relative;background:#0E1013;overflow:hidden}
+.pshot img{width:100%;aspect-ratio:600/530;object-fit:cover;object-position:top;transition:transform .6s}
+.pcard:hover .pshot img{transform:scale(1.04)}
+.pshot .go{position:absolute;inset:auto 12px 12px auto;background:var(--bandt);color:#111112;font:600 13.5px var(--fb);padding:8px 14px;border-radius:999px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.pcard:hover .go,.pcard:focus-visible .go{opacity:1;transform:none}
+.pbody{padding:18px 20px 20px;display:grid;gap:8px}
+.pbody h3{font-weight:600;font-size:17px}
+.pbody .who{font-size:13.5px;color:var(--mut)}
+.pbody p{font-size:15px}
+.pbody p b{color:var(--navy);font-weight:600}
+.note{font-size:13.5px;color:var(--mut);margin-top:14px}
+/* destaque */
+.band{background:var(--band);color:var(--bandt)}
+.band .eyebrow{background:#1E2640;color:var(--bandnavy)}
+.band .lede{color:var(--bandm)}
+.hl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:stretch;margin-top:30px}
+.big{font-family:var(--fd);font-size:clamp(40px,6.4vw,76px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.subt{font-family:var(--fd);font-weight:300;color:var(--bandnavy);font-size:clamp(20px,2.4vw,28px);margin-top:10px}
+.mainprint{position:sticky;top:84px;display:block;border-radius:20px;overflow:hidden;border:1px solid var(--bandl);box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-1.2deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.mainprint:hover{transform:rotate(0) scale(1.01)}
+.mainprint img{width:100%;aspect-ratio:600/530;object-fit:cover;object-position:top}
+.mainprint .lbl{position:absolute;left:12px;bottom:12px;background:rgba(17,17,18,.88);color:#F3F3F0;font-size:13px;padding:6px 12px;border-radius:999px}
+.mainprint .go,.agc .go{position:absolute;right:12px;top:12px;background:var(--bandt);color:#111112;font:600 13.5px var(--fb);padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .25s}
+.mainprint:hover .go,.mainprint:focus-visible .go,.agc:hover .go,.agc:focus-visible .go{opacity:1}
+.agh{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:clamp(40px,5vw,64px) 0 18px}
+.ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.agc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bandsf);border:1px solid var(--bandl);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .3s,border-color .3s}
+.agc:hover{transform:translateY(-6px);border-color:#3E4A78}
+.agc .pshot{background:#0E1013}
+.agc .pshot img{height:100%;aspect-ratio:auto;object-fit:cover;object-position:top left}
+.agb{padding:20px;display:grid;gap:10px;align-content:start;font-size:15px;color:#DADAD6}
+.agb h3{font-weight:600;font-size:18px;color:var(--bandt)}
+.where{font-size:13px;color:var(--bandnavy)}
+.hint{font-size:14px;color:var(--bandm)}
+@media (min-width:981px){.pcard.wide{grid-column:1/-1;flex-direction:row}.pcard.wide .pshot{flex:0 0 38%}.pcard.wide .pbody{align-content:center;padding:28px 32px}}
+@media (max-width:1100px){.ag{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.agc{grid-template-columns:minmax(0,1fr)}.agc .pshot img{aspect-ratio:600/530;height:auto}}
+.letter{background:var(--bandsf);border:1px solid var(--bandl);border-radius:20px;padding:clamp(22px,3vw,32px);display:grid;gap:14px;font-size:16.5px;color:#DADAD6}
+.letter strong{color:var(--bandt)}
+.letter .sign{font-family:var(--fd);font-weight:500;color:var(--bandt);font-size:16px}
+.points{display:flex;flex-wrap:wrap;gap:8px}
+.points span{font-size:13.5px;border:1px solid var(--bandl);border-radius:999px;padding:5px 12px;color:var(--bandnavy)}
+.study{margin-top:20px;background:var(--bandsf);border:1px solid var(--bandl);border-radius:20px;padding:clamp(20px,3vw,28px)}
+.study h3{font-size:20px;margin-bottom:6px}
+.study ul{list-style:none;margin:8px 0 0;padding:0}
+.study label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--bandl);cursor:pointer;font-size:15.5px;color:#DADAD6}
+.study li:last-child label{border-bottom:0}
+.study input{width:20px;height:20px;margin-top:3px;accent-color:#A9B8E3;flex:none}
+.study input:checked+span{text-decoration:line-through;color:var(--bandm)}
+.count{font-size:14px;color:var(--bandm)}
+footer{padding-block:36px 56px;font-size:14px;color:var(--mut)}
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:980px){.hero .wrap,.hl{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.fan{max-width:400px}}
+@media (max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.stack{min-height:clamp(330px,95vw,480px)}.lbb.p,.lbb.n{top:auto;bottom:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio"><b>Caique + Pérola</b> <span>= ?</span></a>
+  <nav aria-label="Seções"><a href="#nomes">Nomes</a><a href="#board">Vision board</a><a href="#refs">Referências</a><a href="#destaque">Destaque</a></nav>
+  <span class="prog" id="prog" aria-hidden="true"></span>
+</div></header>
+
+<section class="hero" id="inicio"><div class="wrap">
+  <div class="rv">
+    <p class="eyebrow">Para a Pérola · 02/12/2026</p>
+    <h1>Caique + Pérola = <span class="swap" id="swap" aria-live="off">?</span></h1>
+    <p class="sub">Rascunho de nomes</p>
+    <p class="lede">Os nomes que estão na mesa, com a visão de marca por trás de cada um, as referências visuais que eu juntei e os perfis que eu acho que a gente deveria estudar antes de lançar.</p>
+    <div class="btns"><a class="btn" href="#nomes">Ver os nomes</a><a class="btn ghost" href="#destaque">Referência destaque</a></div>
+  </div>
+  <div class="fan rv" id="fan" aria-hidden="true">
+    <figure class="f1"><img src="img/post3.jpg" alt=""></figure>
+    <figure class="f2"><img src="img/post5.jpg" alt=""></figure>
+    <figure class="f3"><img src="img/post1.jpg" alt=""></figure>
+  </div>
+</div></section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="nomes"><div class="wrap">
+  <div class="rv">
+    <p class="eyebrow">Rascunho de nomes</p>
+    <h2>Onze nomes, cada um com uma visão</h2>
+    <p class="lede">Cinco finalistas e seis ideias do meu rascunho. Toque em "Ver a visão" para abrir a ideia completa e marque com a estrela os que você gostar. No fim, dá para copiar a sua lista.</p>
+  </div>
+  <div class="namebar">
+    <div class="chips" role="group" aria-label="Filtrar nomes">
+      <button type="button" class="fbtn" data-nf="all" aria-pressed="true">Todos</button>
+      <button type="button" class="fbtn" data-nf="fin" aria-pressed="false">Finalistas</button>
+      <button type="button" class="fbtn" data-nf="ras" aria-pressed="false">Rascunhos</button>
+      <button type="button" class="fbtn" data-nf="fav" aria-pressed="false">Favoritos</button>
+    </div>
+    <span class="favn"><b id="nFav">0</b> favoritos</span>
+  </div>
+  <div class="names" id="names"></div>
+  <div class="copyrow"><button type="button" class="btn" id="copyBtn">Copiar meus favoritos</button><span class="toast" id="toast" role="status"></span></div>
+  <textarea class="copyout" id="copyOut" aria-label="Lista de favoritos para copiar" readonly></textarea>
+</div></section>
+
+<section id="board" style="padding-top:0"><div class="wrap">
+  <div class="rv">
+    <p class="eyebrow">Referências visuais</p>
+    <h2>Vision board</h2>
+    <p class="lede">Referências de identidade, de estilo e de conteúdo. Não é para copiar nenhuma: é o clima que eu imagino para a nossa marca. Toque numa imagem para ver em tamanho grande.</p>
+  </div>
+  <div class="chips" role="group" aria-label="Filtrar referências" style="margin-top:22px">
+    <button type="button" class="fbtn" data-bf="all" aria-pressed="true">Todas</button>
+    <button type="button" class="fbtn" data-bf="Identidade" aria-pressed="false">Identidade</button>
+    <button type="button" class="fbtn" data-bf="Estilo" aria-pressed="false">Estilo</button>
+    <button type="button" class="fbtn" data-bf="Conteúdo" aria-pressed="false">Conteúdo</button>
+  </div>
+  <div class="board" id="boardGrid"></div>
+</div></section>
+
+<section id="refs" style="padding-top:0"><div class="wrap">
+  <div class="rv">
+    <p class="eyebrow">Referências para a agência</p>
+    <h2>Quem já faz o que a gente quer fazer</h2>
+    <p class="lede">Agências e estúdios de wellness, beleza e esporte, do Brasil e de fora. Cada card abre o perfil no Instagram. Embaixo de cada um está o que eu acho que vale observar.</p>
+  </div>
+  <div class="profiles" id="profiles"></div>
+  <p class="note">Prints e números dos perfis tirados em 02/12/2026.</p>
+</div></section>
+
+<section id="destaque" class="band"><div class="wrap">
+  <p class="eyebrow">Referência destaque</p>
+  <p class="big">Bruna Dalivin</p>
+  <p class="subt">Conteúdo e entrega</p>
+  <div class="hl">
+    <div>
+      <a class="mainprint" href="https://www.instagram.com/brunadalivin/" target="_blank" rel="noopener"><img src="img/ig-brunadalivin.jpg" alt="Print do perfil @brunadalivin no Instagram"><span class="lbl">@brunadalivin · perfil pessoal · 1.256 seguidores</span><span class="go">Abrir perfil ↗</span></a>
+    </div>
+    <div>
+      <div class="letter rv">
+        <p><strong>Pérola, essa é a referência que eu mais quero que você olhe com calma.</strong></p>
+        <p>A Bruna não trabalha necessariamente com wellness, mas é dona de agência e atua em Florianópolis e nos Estados Unidos. No perfil pessoal dela estão os perfis das duas agências: a <strong>@livinhubdigital</strong>, aqui no Brasil, e a <strong>@livinmkt</strong>, em Sarasota, na Flórida.</p>
+        <p>O que me pega é o conteúdo. É natural, sem produção cinematográfica, sem aquele estúdio cheio de luz, e mesmo assim é muito bom e conecta. Ela tem equipamento bom, mas é um nível alcançável para a gente.</p>
+        <p>É um estilo de conteúdo mais atual e moderno. Eu acho que a tendência de 2027 vai seguir bem nessa linha. É um perfil que eu estudo todos os dias, e acho que a gente pode se identificar com o que ela cria e seguir nesse caminho.</p>
+        <p>Repara também na agência dos EUA: social media, tráfego pago, SEO e criação de conteúdo no mesmo pacote. É muito perto do modelo que a gente quer montar.</p>
+        <div class="points" aria-label="Destaques do perfil dela para começar"><span>Captações</span><span>Resultados</span><span>B-rolls</span><span>Consultoria</span><span>Equipamentos</span><span>EUA</span></div>
+        <p class="sign">Caique</p>
+      </div>
+      <div class="study rv">
+        <h3>O que a gente vai estudar</h3>
+        <p class="count"><span id="stDone">0</span> de <span id="stTot">0</span> estudados · fica salvo neste navegador</p>
+        <ul id="study"></ul>
+      </div>
+    </div>
+  </div>
+  <h3 class="agh">As duas agências dela</h3>
+  <div class="ag">
+    <a class="agc rv" href="https://www.instagram.com/livinhubdigital/" target="_blank" rel="noopener">
+      <div class="pshot"><img src="img/ig-livinhubdigital.jpg" alt="Print do perfil @livinhubdigital no Instagram"><span class="go">Abrir perfil ↗</span></div>
+      <div class="agb"><p class="where">Brasil · Florianópolis</p><h3>@livinhubdigital</h3><p>Marketing humanizado desde 2019: gestão, estratégia e conteúdo. O lema é "conectar, criar, mover".</p><p class="hint">Para olhar primeiro: os destaques Equipamentos, Captações, Clientes, Feedback e Treinamento.</p></div>
+    </a>
+    <a class="agc rv" href="https://www.instagram.com/livinmkt/" target="_blank" rel="noopener">
+      <div class="pshot"><img src="img/ig-livinmkt.jpg" alt="Print do perfil @livinmkt no Instagram"><span class="go">Abrir perfil ↗</span></div>
+      <div class="agb"><p class="where">EUA · Sarasota, Flórida</p><h3>@livinmkt</h3><p>Agência full-service e estúdio de conteúdo: social media, tráfego pago, SEO e criação de conteúdo. Perfil novo, com 11 posts.</p><p class="hint">Para olhar primeiro: o destaque Content Lab e como ela apresenta a agência para o público americano.</p></div>
+    </a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Próximo passo: cada um marca os favoritos, a gente escolhe três finalistas e checa no INPI, no Instagram e nos domínios antes de decidir. Nenhum nome desta página foi checado ainda.</p>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Referência ampliada">
+  <button type="button" class="lbb x" id="lbX" aria-label="Fechar">✕</button>
+  <button type="button" class="lbb p" id="lbP" aria-label="Anterior">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lbb n" id="lbN" aria-label="Próxima">›</button>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const NAMES=[
+{id:"pouso",n:"Pouso",p:"PÔU-so",g:"fin",i:"O lugar onde o cliente pousa depois da correria.",v:"Junta a disciplina de quem já voou com a calma que a gente promete: estratégia firme por trás e sensação de descanso na frente. Fala de chegar, desacelerar e cuidar.",pr:"Kit de autocuidado, linha de banho, retiro ou experiência de fim de semana.",a:"Pouso · marca, conteúdo e tráfego para negócios de bem-estar",w:"Lembra pousada e a cidade de Pouso Alegre."},
+{id:"sopro",n:"Sopro",p:"SÔ-pro",g:"fin",i:"O respiro que a marca do cliente ganha.",v:"Leve e humano, fala de respiração sem usar a palavra. Combina com o seu estilo minimalista e com quem treina, porque fôlego é a base de tudo.",pr:"Linha de aromaterapia, spray de ambiente, aula de respiração.",a:"Sopro · o respiro que a sua marca precisava",w:"Sopro no coração é um termo médico conhecido. Num nicho que inclui clínicas, alguém pode fazer essa ligação."},
+{id:"lift",n:"Lift",p:"LIFT",g:"fin",i:"A força que sustenta a asa e faz subir.",v:"Na aviação, lift é a sustentação. É o que a agência faz pelo negócio do cliente. Conversa com três mundos ao mesmo tempo: aviação, estética (lifting) e fitness (levantar peso).",pr:"Skincare firmador, suplemento, acessório de treino.",a:"Lift · sustentação para marcas de bem-estar",w:"Palavra muito comum, lembra o aplicativo Lyft. Difícil de registrar sem complemento."},
+{id:"pier",n:"Pier",p:"PÍER",g:"fin",i:"O ponto firme de onde se parte e para onde se volta.",v:"O píer é onde o barco chega com segurança e de onde se vê o horizonte. Traduz o atendimento próximo, e o brasileiro já fala píer, então funciona igual em português e inglês.",pr:"Linha praia e verão, roupa de linho, protetor solar.",a:"Pier · seu ponto de partida no bem-estar",w:"Forte em praia e mais fraco em corpo e cuidado. Pede uma identidade que traga o lado wellness."},
+{id:"kite",n:"Kite",p:"KÁIT",g:"fin",i:"Linha firme e vento leve: é assim que a pipa sobe.",v:"Estratégia e disciplina segurando a linha, criatividade e leveza levando para o alto. Também remete ao kitesurf, que une praia, esporte e liberdade.",pr:"Roupa esportiva, garrafa, acessório de praia.",a:"Kite · estratégia que faz marcas voarem",w:"Muito usado por marcas de kitesurf e de outros segmentos."},
+{id:"core",n:"Core",p:"CÓR",g:"ras",i:"O centro que sustenta o corpo e a marca.",v:"No pilates e no treino, o core é a base. Na agência, é o essencial da marca que a gente ajuda o cliente a encontrar.",pr:"Linha fitness, aula, suplemento.",a:"Core · o essencial da sua marca",w:"O mais usado da lista. Muitos studios e academias se chamam Core, então podemos ter o mesmo nome dos clientes."},
+{id:"cycle",n:"Cycle",p:"SÁI-col",g:"ras",i:"Tudo no bem-estar é ciclo, e marca também.",v:"Treino, descanso, alimentação e sono funcionam em ciclo. Para a agência, fala de recorrência e constância: um trabalho que gira todo mês e melhora a cada volta.",pr:"Programa de rotina, planner, linha de cuidados por fase.",a:"Cycle · constância para marcas de bem-estar",w:"Lembra ciclismo indoor e aplicativos de ciclo menstrual. A pronúncia não é óbvia para todo mundo."},
+{id:"line",n:"Line",p:"LÁIN",g:"ras",i:"A linha do traço, a de chegada e a de produtos.",v:"A linha do seu traço no design, a linha de chegada da corrida e a linha de produtos do futuro. Minimalista ao extremo.",pr:"O próprio nome já sugere uma linha de produtos.",a:"Line · do traço à linha de chegada",w:"Genérico demais e é o nome do aplicativo de mensagens LINE. Difícil de achar na busca e de registrar."},
+{id:"reccom",n:"Reccom",p:"RÉ-com",g:"ras",i:"Recomeço, ou recomendação: depende da leitura.",v:"Se vem de recomeço, fala de transformação: a marca que se reconstrói, a pessoa que muda de vida, a nossa própria trajetória. Se vem de recommend, fala de indicação e confiança.",pr:"Programa de transformação, linha de recomeço.",a:"Reccom · o recomeço da sua marca",w:"O cc duplo falha no teste do telefone: a pessoa ouve récom e escreve Recom ou Rekom."},
+{id:"first",n:"The First",p:"DÊ FÂRST",g:"ras",i:"A primeira escolha do cliente.",v:"Fala de pioneirismo: ser a primeira agência pensada só para o bem-estar e a primeira escolha de quem procura.",pr:"Difícil de estampar num produto.",a:"The First · a primeira escolha em bem-estar",w:"Soa mais como slogan que como nome. O the deixa o @ e o domínio longos, e a promessa de primeiro é difícil de sustentar."},
+{id:"built",n:"Built",p:"BILT",g:"ras",i:"Marca não se compra pronta: se constrói.",v:"É a nossa tese numa palavra. Marca se constrói com constância, como um corpo no treino. Une o lado fitness, o seu lado de design, que constrói identidades, e a disciplina.",pr:"Linha fitness, suplemento, roupa de treino.",a:"Built · marcas construídas para durar",w:"O brasileiro tende a falar buílt e pode escrever Bilt. Puxa mais para musculação que para estética e calma."}
+];
+
+const POSTS=[
+{img:"img/post3.jpg",t:"Identidade",h:"Sync together",s:"Poster de corrida urbana",c:"Foto aérea em preto e branco, tipografia pesada e uma cor só de destaque. Os selos em pílula organizam a informação sem poluir."},
+{img:"img/post2.jpg",t:"Identidade",h:"Shakeout run",s:"Puresport · Londres",c:"A data enorme e vazada atrás do atleta vira o elemento gráfico principal. Número como identidade, com muito respiro em volta."},
+{img:"img/post5.jpg",t:"Estilo",h:"Run club",s:"Conceito para clube de corrida",c:"Praia, céu e corrida no mesmo quadro, com letra retrô e selo circular. Comunidade e leveza, bem no território que a gente quer."},
+{img:"img/post1.jpg",t:"Estilo",h:"Push your comfort zone",s:"Treino em grupo na mata",c:"Foto real com luz natural e tratamento de cor quente. Frases curtas espalhadas funcionam como um manifesto."},
+{img:"img/post4.jpg",t:"Conteúdo",h:"visualbywemily",s:"Post para personal trainer",c:"Copy que quebra objeção com acolhimento: não sabe usar os aparelhos? Tudo bem. Texto em volta da foto, com leitura de revista."},
+{img:"img/post6.jpg",t:"Conteúdo",h:"Is it done?",s:"Bastidor de designer",c:"Humor de bastidor da profissão com foto real do dia a dia. Gera identificação imediata com quem é do meio."}
+];
+
+const PROFILES=[
+{u:"tuesday21.agency",img:"ig-tuesday21",n:"Tuesday21",d:"Wellness & Sports Marketing Agency · 2.355 seguidores",o:"O posicionamento mais próximo do nosso: wellness e esporte juntos. Repara no destaque <b>AI Production</b> e no feed elegante."},
+{u:"kloud_studio",img:"ig-kloudstudio",n:"Kloud Studio",d:"Wellness & Luxury · Madri · 3.147 seguidores",o:"Estratégia, social media e produção criativa. Os destaques <b>Case Studies</b>, <b>BTS</b> e <b>Build a Brand</b> mostram como vender a entrega."},
+{u:"by.a.management",img:"ig-byamanagement",n:"By A Management",d:"Social media para wellness e luxo · 10,3 mil",o:"Estética neutra, bastidor do escritório e foco em histórias de sucesso dos clientes."},
+{u:"bystudiouzi",img:"ig-bystudiouzi",n:"Studio Uzi",d:"Branding para marcas de saúde e lifestyle · 15,4 mil",o:"Assinatura visual fortíssima, azul elétrico e estrela. Os destaques viram menu: <b>client love</b>, <b>availability</b>, <b>services</b>."},
+{u:"anabrandwellness",img:"ig-anabrandwellness",n:"Ana Costa",d:"Arquiteta de marcas wellness · 2.147 seguidores",o:"Prova que existe espaço para branding wellness premium no Brasil. Tons terrosos e o destaque <b>Estr. ≠ Mkt</b>."},
+{u:"omattheus.moura",img:"ig-mattheusmoura",n:"Mattheus Moura",d:"Branding para wellness · 9.438 seguidores",o:"O fundador puxa o estúdio (@mouraestudio) pela marca pessoal. A frase dele: sua marca vale mais que seu produto."},
+{u:"branding.estetica",img:"ig-brandingestetica",n:"Branding Estetica",d:"Beauty Brand Agency · Brasil, EUA e Irlanda · 8.380",o:"Agência brasileira com cliente lá fora, no nicho de estética. Tem destaque de <b>Antes e Depois</b> e de <b>Feedback</b>."},
+{u:"hyldstudio",img:"ig-hyldstudio",n:"Hyld Studio",d:"Agência criativa · 9.198 seguidores",o:"Branding, ativações e direção de arte com foto de corrida de cara editorial. Referência de textura e de direção visual."},
+{u:"vega_brands",img:"ig-vegabrands",n:"Vega Brands",d:"Sports Marketing Creative Agency · 345 seguidores",o:"Identidade forte em preto e magenta, com frases de posicionamento no feed: fazer o esporte trabalhar pelas marcas."},
+{u:"vegasportsbr",img:"ig-vegasports",n:"Vega Sports",d:"Holding de negócios esportivos · 30,3 mil",o:"A holding por trás da Vega Brands: eventos, experiências e sports marketing. Um modelo de onde uma agência pode chegar."}
+];
+
+const STUDY=[
+["entrega","O que ela entrega para os clientes, nas duas agências"],
+["conteudo","Como é o conteúdo dela: formatos, frequência e ganchos"],
+["comunicacao","Como ela se comunica: tom, legendas e stories"],
+["resultados","Como ela mostra resultados (destaque Resultados)"],
+["captacao","Como ela faz captação e b-roll (destaques Captações e B-rolls)"],
+["clientes","Como ela entrega o conteúdo para os clientes e mostra o processo"],
+["eua","Como a @livinmkt vende social media, tráfego e conteúdo juntos"],
+["equip","Que equipamento ela usa e o que dá para a gente ter (destaque Equipamentos)"]
+];
+
+/* marquee */
+const mq=NAMES.map(x=>`<span>${esc(x.n)} <i>·</i></span>`).join("");
+document.getElementById("track").innerHTML=mq+mq;
+
+/* troca do ? */
+const sw=document.getElementById("swap");
+if(!reduce){let k=-1;setInterval(()=>{sw.classList.add("out");setTimeout(()=>{k=(k+1)%(NAMES.length+1);sw.textContent=k===NAMES.length?"?":NAMES[k].n;sw.classList.remove("out");},350);},2200);}
+
+/* nomes */
+let fav=store.get("rascunho-nomes-fav",{}),nf="all";
+const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
+const chev='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+function renderNames(){
+  const list=NAMES.filter(x=>nf==="all"||(nf==="fav"?fav[x.id]:x.g===nf));
+  document.getElementById("names").innerHTML=list.length?list.map(x=>`<article class="ncard${fav[x.id]?" fav":""}" data-id="${x.id}">
+<header><div><h3 class="nm">${esc(x.n)}</h3><p class="pr">fala-se <b>${esc(x.p)}</b></p></div><button type="button" class="star" aria-pressed="${fav[x.id]?"true":"false"}" aria-label="Favoritar ${esc(x.n)}">${star}</button></header>
+<div><span class="tag${x.g==="ras"?" d":""}">${x.g==="fin"?"Finalista":"Rascunho do Caique"}</span></div>
+<p class="idea">${esc(x.i)}</p>
+<button type="button" class="more" aria-expanded="false" aria-controls="d-${x.id}">Ver a visão ${chev}</button>
+<div class="det" id="d-${x.id}"><div><dl><div><dt>Visão</dt><dd>${esc(x.v)}</dd></div><div><dt>Vira produto como</dt><dd>${esc(x.pr)}</dd></div><div><dt>Assinatura</dt><dd>${esc(x.a)}</dd></div><div><dt>Atenção</dt><dd class="w">${esc(x.w)}</dd></div></dl></div></div>
+</article>`).join(""):`<p class="lede">Nenhum favorito ainda. Toque na estrela de um nome para marcar.</p>`;
+  document.getElementById("nFav").textContent=NAMES.filter(x=>fav[x.id]).length;
+}
+document.getElementById("names").addEventListener("click",e=>{
+  const s=e.target.closest(".star");
+  if(s){const id=s.closest(".ncard").dataset.id;fav[id]=!fav[id];if(!fav[id])delete fav[id];store.set("rascunho-nomes-fav",fav);renderNames();const b=document.querySelector(`.ncard[data-id="${id}"] .star`);if(b)b.focus();return;}
+  const m=e.target.closest(".more");
+  if(m){const open=m.getAttribute("aria-expanded")!=="true";m.setAttribute("aria-expanded",open);m.firstChild.textContent=open?"Fechar a visão ":"Ver a visão ";document.getElementById(m.getAttribute("aria-controls")).classList.toggle("open",open);}
+});
+document.querySelectorAll("[data-nf]").forEach(b=>b.addEventListener("click",()=>{nf=b.dataset.nf;document.querySelectorAll("[data-nf]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderNames();}));
+renderNames();
+document.getElementById("copyBtn").addEventListener("click",()=>{
+  const picks=NAMES.filter(x=>fav[x.id]).map(x=>`• ${x.n}: ${x.i}`);
+  const txt=picks.length?"Meus favoritos do rascunho de nomes:\n"+picks.join("\n"):"Ainda não marquei favoritos.";
+  const out=document.getElementById("copyOut"),t=document.getElementById("toast");
+  const fb=()=>{out.value=txt;out.classList.add("show");out.focus();out.select();t.textContent="Selecione e copie o texto abaixo.";};
+  try{navigator.clipboard.writeText(txt).then(()=>{t.textContent="Lista copiada. É só colar no WhatsApp.";},fb);}catch(e){fb();}
+});
+
+/* vision board */
+const icons='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4L20 4l-.8 4.2A8 8 0 0 1 20 12z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+let bf="all",shown=[];
+function renderBoard(){
+  shown=POSTS.filter(p=>bf==="all"||p.t===bf);
+  document.getElementById("boardGrid").innerHTML=shown.map((p,i)=>`<article class="post">
+<div class="ph"><span class="av"><span>${String(POSTS.indexOf(p)+1).padStart(2,"0")}</span></span><div><b>${esc(p.h)}</b><small>${esc(p.s)}</small></div><span class="tag">${esc(p.t)}</span></div>
+<button type="button" class="shot" data-i="${i}" aria-label="Ampliar referência ${esc(p.h)}"><img src="${p.img}" alt="Referência visual: ${esc(p.h)}, ${esc(p.s)}"></button>
+<div class="acts" aria-hidden="true">${icons}</div>
+<p class="cap"><b>O que levar:</b> <span>${esc(p.c)}</span></p></article>`).join("");
+}
+document.querySelectorAll("[data-bf]").forEach(b=>b.addEventListener("click",()=>{bf=b.dataset.bf;document.querySelectorAll("[data-bf]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderBoard();}));
+renderBoard();
+const lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg"),lbCap=document.getElementById("lbCap");
+let li=0,opener=null;
+const showLb=i=>{li=(i+shown.length)%shown.length;const p=shown[li];lbImg.src=p.img;lbImg.alt=`${p.h}, ${p.s}`;lbCap.textContent=`${p.t} · ${p.c}`;};
+document.getElementById("boardGrid").addEventListener("click",e=>{const b=e.target.closest(".shot");if(!b)return;opener=b;showLb(+b.dataset.i);lb.classList.add("open");document.getElementById("lbX").focus();});
+const closeLb=()=>{lb.classList.remove("open");if(opener)opener.focus();};
+document.getElementById("lbX").addEventListener("click",closeLb);
+document.getElementById("lbP").addEventListener("click",()=>showLb(li-1));
+document.getElementById("lbN").addEventListener("click",()=>showLb(li+1));
+lb.addEventListener("click",e=>{if(e.target===lb)closeLb();});
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")showLb(li-1);if(e.key==="ArrowRight")showLb(li+1);});
+
+/* perfis */
+document.getElementById("profiles").innerHTML=PROFILES.map((p,i)=>`<a class="pcard rv${i===PROFILES.length-1?" wide":""}" href="https://www.instagram.com/${encodeURIComponent(p.u)}/" target="_blank" rel="noopener" aria-label="Abrir @${esc(p.u)} no Instagram">
+<div class="pshot"><img src="img/${p.img}.jpg" alt="Print do perfil @${esc(p.u)} no Instagram"><span class="go">Abrir perfil ↗</span></div>
+<div class="pbody"><h3>@${esc(p.u)}</h3><p class="who">${esc(p.n)} · ${esc(p.d)}</p><p>${p.o}</p></div></a>`).join("");
+
+/* estudo */
+let st=store.get("rascunho-estudo",{});
+const sl=document.getElementById("study");
+sl.innerHTML=STUDY.map(([k,t])=>`<li><label><input type="checkbox" id="st-${k}" data-k="${k}"${st[k]?" checked":""}><span>${esc(t)}</span></label></li>`).join("");
+const stCount=()=>{document.getElementById("stDone").textContent=STUDY.filter(([k])=>st[k]).length;document.getElementById("stTot").textContent=STUDY.length;};
+sl.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;st[k]=e.target.checked;if(!st[k])delete st[k];store.set("rascunho-estudo",st);stCount();});
+stCount();
+
+/* revelar, leque e barra de progresso */
+const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");rvObs.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+"ms";rvObs.observe(el);});
+const prog=document.getElementById("prog"),links=[...document.querySelectorAll(".top nav a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+const onScroll=()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i;});links.forEach((a,i)=>a.classList.toggle("on",i===cur));};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+const fan=document.getElementById("fan");
+if(!reduce&&matchMedia("(pointer:fine)").matches){fan.parentElement.addEventListener("mousemove",e=>{const r=fan.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fan.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;});fan.parentElement.addEventListener("mouseleave",()=>{fan.style.transform="";});}
+}
+</script>
+</body>
+</html>
